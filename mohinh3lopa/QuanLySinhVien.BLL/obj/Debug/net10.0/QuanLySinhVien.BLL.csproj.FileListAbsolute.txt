@@ -1,0 +1,15 @@
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\bin\Debug\net10.0\QuanLySinhVien.BLL.deps.json
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\bin\Debug\net10.0\QuanLySinhVien.BLL.dll
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\bin\Debug\net10.0\QuanLySinhVien.BLL.pdb
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\bin\Debug\net10.0\QuanLySinhVien.DAL.dll
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\bin\Debug\net10.0\QuanLySinhVien.DAL.pdb
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySinhVien.BLL.csproj.AssemblyReference.cache
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySinhVien.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySinhVien.BLL.AssemblyInfoInputs.cache
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySinhVien.BLL.AssemblyInfo.cs
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySinhVien.BLL.csproj.CoreCompileInputs.cache
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySi.D930512A.Up2Date
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySinhVien.BLL.dll
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\refint\QuanLySinhVien.BLL.dll
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\QuanLySinhVien.BLL.pdb
+C:\BTVN\form\mohinh3lopa\QuanLySinhVien.BLL\obj\Debug\net10.0\ref\QuanLySinhVien.BLL.dll

@@ -1,0 +1,327 @@
+﻿using System.ComponentModel;
+using System.Drawing;
+using QuanLySinhVien.BLL;
+using QuanLySinhVien.DAL;
+using QuanLySinhVien.DAL.Models;
+
+namespace QuanLySinhVien.UI;
+
+public partial class StudentForm : Form
+{
+    private readonly SinhVienBLL _sinhVienBLL = new(new SinhVienDAL());
+    private readonly TextBox _maSVTextBox = new();
+    private readonly TextBox _hoTenTextBox = new();
+    private readonly DateTimePicker _ngaySinhPicker = new();
+    private readonly ComboBox _gioiTinhComboBox = new();
+    private readonly NumericUpDown _diemTBInput = new();
+    private readonly TextBox _tuKhoaTextBox = new();
+    private readonly DataGridView _sinhVienGrid = new();
+    private string? _maSVDangChon;
+
+    public StudentForm()
+    {
+        Text = "Quản lý sinh viên";
+        StartPosition = FormStartPosition.CenterScreen;
+        MinimumSize = new Size(900, 600);
+        Size = new Size(1100, 720);
+        Font = new Font("Segoe UI", 9F);
+
+        Controls.Add(BuildLayout());
+        Load += async (_, _) => await RunSafelyAsync(async () =>
+        {
+            await _sinhVienBLL.InitializeDatabaseAsync();
+            await TaiDanhSachAsync();
+        });
+    }
+
+    private Control BuildLayout()
+    {
+        var layout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            Padding = new Padding(16),
+            ColumnCount = 1,
+            RowCount = 5
+        };
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 116));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+        var title = new Label
+        {
+            Text = "QUẢN LÝ SINH VIÊN",
+            Dock = DockStyle.Fill,
+            Font = new Font("Segoe UI", 16F, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleCenter,
+            ForeColor = Color.FromArgb(25, 82, 145)
+        };
+        layout.Controls.Add(title, 0, 0);
+        layout.Controls.Add(BuildSearchPanel(), 0, 1);
+        layout.Controls.Add(BuildInputPanel(), 0, 2);
+        layout.Controls.Add(BuildActionPanel(), 0, 3);
+        layout.Controls.Add(BuildGrid(), 0, 4);
+        return layout;
+    }
+
+    private Control BuildSearchPanel()
+    {
+        var panel = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.LeftToRight,
+            WrapContents = false,
+            Padding = new Padding(0, 8, 0, 0)
+        };
+        panel.Controls.Add(new Label { Text = "Tìm mã hoặc họ tên:", AutoSize = true, Margin = new Padding(0, 7, 8, 0) });
+        _tuKhoaTextBox.Width = 280;
+        _tuKhoaTextBox.Margin = new Padding(0, 2, 8, 0);
+        _tuKhoaTextBox.KeyDown += async (_, e) =>
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                await RunSafelyAsync(TaiDanhSachAsync);
+            }
+        };
+        panel.Controls.Add(_tuKhoaTextBox);
+        panel.Controls.Add(CreateButton("Tìm", async (_, _) => await RunSafelyAsync(TaiDanhSachAsync)));
+        panel.Controls.Add(CreateButton("Tải lại", async (_, _) => await RunSafelyAsync(async () =>
+        {
+            _tuKhoaTextBox.Clear();
+            await TaiDanhSachAsync();
+        })));
+        return panel;
+    }
+
+    private Control BuildInputPanel()
+    {
+        var panel = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 4,
+            RowCount = 2,
+            Padding = new Padding(0, 4, 0, 4)
+        };
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        panel.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+        panel.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+
+        _maSVTextBox.Dock = DockStyle.Fill;
+        _hoTenTextBox.Dock = DockStyle.Fill;
+        _ngaySinhPicker.Dock = DockStyle.Fill;
+        _ngaySinhPicker.Format = DateTimePickerFormat.Short;
+        _ngaySinhPicker.MaxDate = DateTime.Today;
+        _gioiTinhComboBox.Dock = DockStyle.Fill;
+        _gioiTinhComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+        _gioiTinhComboBox.Items.AddRange(["Nam", "Nữ"]);
+        _diemTBInput.Dock = DockStyle.Fill;
+        _diemTBInput.DecimalPlaces = 2;
+        _diemTBInput.Increment = 0.25M;
+        _diemTBInput.Maximum = 10;
+        _diemTBInput.Minimum = 0;
+
+        panel.Controls.Add(CreateField("Mã sinh viên", _maSVTextBox), 0, 0);
+        panel.Controls.Add(CreateField("Họ tên", _hoTenTextBox), 1, 0);
+        panel.Controls.Add(CreateField("Ngày sinh", _ngaySinhPicker), 2, 0);
+        panel.Controls.Add(CreateField("Giới tính", _gioiTinhComboBox), 3, 0);
+        panel.Controls.Add(CreateField("Điểm trung bình", _diemTBInput), 0, 1);
+        return panel;
+    }
+
+    private Control BuildActionPanel()
+    {
+        var panel = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            FlowDirection = FlowDirection.LeftToRight,
+            WrapContents = false,
+            Padding = new Padding(0, 6, 0, 0)
+        };
+        panel.Controls.Add(CreateButton("Thêm", async (_, _) => await RunSafelyAsync(ThemHoacCapNhatAsync)));
+        panel.Controls.Add(CreateButton("Xóa", async (_, _) => await XoaAsync()));
+        panel.Controls.Add(CreateButton("Làm mới", (_, _) => LamMoiForm()));
+        return panel;
+    }
+
+    private Control BuildGrid()
+    {
+        _sinhVienGrid.Dock = DockStyle.Fill;
+        _sinhVienGrid.ReadOnly = true;
+        _sinhVienGrid.AllowUserToAddRows = false;
+        _sinhVienGrid.AllowUserToDeleteRows = false;
+        _sinhVienGrid.AutoGenerateColumns = false;
+        _sinhVienGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        _sinhVienGrid.MultiSelect = false;
+        _sinhVienGrid.RowHeadersVisible = false;
+        _sinhVienGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = nameof(SinhVien.MaSV),
+            HeaderText = "Mã sinh viên",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+        });
+        _sinhVienGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = nameof(SinhVien.HoTen),
+            HeaderText = "Họ tên",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+            FillWeight = 180
+        });
+        _sinhVienGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = nameof(SinhVien.NgaySinh),
+            HeaderText = "Ngày sinh",
+            DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy" },
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+        });
+        _sinhVienGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = nameof(SinhVien.GioiTinh),
+            HeaderText = "Giới tính",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+        });
+        _sinhVienGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = nameof(SinhVien.DiemTB),
+            HeaderText = "Điểm TB",
+            DefaultCellStyle = new DataGridViewCellStyle { Format = "0.00" },
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+        });
+        _sinhVienGrid.SelectionChanged += (_, _) => HienThiSinhVienDangChon();
+        return _sinhVienGrid;
+    }
+
+    private async Task ThemHoacCapNhatAsync()
+    {
+        var sinhVien = new SinhVien
+        {
+            MaSV = _maSVTextBox.Text,
+            HoTen = _hoTenTextBox.Text,
+            NgaySinh = _ngaySinhPicker.Value.Date,
+            GioiTinh = _gioiTinhComboBox.SelectedItem as string ?? string.Empty,
+            DiemTB = _diemTBInput.Value
+        };
+
+        if (_maSVDangChon is null)
+        {
+            await _sinhVienBLL.ThemAsync(sinhVien);
+            MessageBox.Show("Thêm sinh viên thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        else
+        {
+            await _sinhVienBLL.CapNhatAsync(sinhVien);
+            MessageBox.Show("Cập nhật sinh viên thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        await TaiDanhSachAsync();
+        LamMoiForm();
+    }
+
+    private async Task XoaAsync()
+    {
+        if (_maSVDangChon is null)
+        {
+            MessageBox.Show("Hãy chọn sinh viên cần xóa.", "Chưa chọn sinh viên", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        var confirm = MessageBox.Show(
+            $"Bạn có chắc muốn xóa sinh viên {_maSVDangChon}?",
+            "Xác nhận xóa",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+        if (confirm != DialogResult.Yes)
+        {
+            return;
+        }
+
+        await RunSafelyAsync(async () =>
+        {
+            await _sinhVienBLL.XoaAsync(_maSVDangChon);
+            await TaiDanhSachAsync();
+            LamMoiForm();
+        });
+    }
+
+    private async Task TaiDanhSachAsync()
+    {
+        var danhSach = await _sinhVienBLL.LayDanhSachAsync(_tuKhoaTextBox.Text);
+        _sinhVienGrid.DataSource = danhSach;
+        _sinhVienGrid.ClearSelection();
+    }
+
+    private void HienThiSinhVienDangChon()
+    {
+        var currentRow = _sinhVienGrid.CurrentRow;
+        if (currentRow is null || !currentRow.Selected || currentRow.DataBoundItem is not SinhVien sinhVien)
+        {
+            return;
+        }
+
+        _maSVDangChon = sinhVien.MaSV;
+        _maSVTextBox.Text = sinhVien.MaSV;
+        _maSVTextBox.ReadOnly = true;
+        _hoTenTextBox.Text = sinhVien.HoTen;
+        _ngaySinhPicker.Value = sinhVien.NgaySinh;
+        _gioiTinhComboBox.SelectedItem = sinhVien.GioiTinh;
+        _diemTBInput.Value = sinhVien.DiemTB;
+    }
+
+    private void LamMoiForm()
+    {
+        _maSVDangChon = null;
+        _maSVTextBox.ReadOnly = false;
+        _maSVTextBox.Clear();
+        _hoTenTextBox.Clear();
+        _ngaySinhPicker.Value = DateTime.Today;
+        _gioiTinhComboBox.SelectedIndex = -1;
+        _diemTBInput.Value = 0;
+        _sinhVienGrid.ClearSelection();
+        _maSVTextBox.Focus();
+    }
+
+    private async Task RunSafelyAsync(Func<Task> action)
+    {
+        try
+        {
+            await action();
+        }
+        catch (Exception exception)
+        {
+            MessageBox.Show(exception.Message, "Không thể hoàn tất thao tác", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private static Control CreateField(string label, Control input)
+    {
+        var panel = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 2,
+            Padding = new Padding(6, 2, 10, 2)
+        };
+        panel.RowStyles.Add(new RowStyle(SizeType.Absolute, 22));
+        panel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        panel.Controls.Add(new Label { Text = label, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 0);
+        panel.Controls.Add(input, 0, 1);
+        return panel;
+    }
+
+    private static Button CreateButton(string text, EventHandler onClick)
+    {
+        var button = new Button
+        {
+            Text = text,
+            AutoSize = true,
+            MinimumSize = new Size(90, 32),
+            Margin = new Padding(0, 0, 8, 0)
+        };
+        button.Click += onClick;
+        return button;
+    }
+}

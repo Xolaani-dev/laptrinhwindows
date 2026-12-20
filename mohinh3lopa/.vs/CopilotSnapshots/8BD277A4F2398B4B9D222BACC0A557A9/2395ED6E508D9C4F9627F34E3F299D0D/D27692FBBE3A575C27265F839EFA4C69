@@ -1,0 +1,313 @@
+﻿namespace QuanLySinhVien.UI;
+
+partial class StudentForm
+{
+    private System.ComponentModel.IContainer? components;
+    private TableLayoutPanel mainLayout = null!;
+    private Label titleLabel = null!;
+    private FlowLayoutPanel searchPanel = null!;
+    private Label searchLabel = null!;
+    private TextBox _tuKhoaTextBox = null!;
+    private Button searchButton = null!;
+    private Button reloadButton = null!;
+    private TableLayoutPanel inputPanel = null!;
+    private Label maSVLabel = null!;
+    private TextBox _maSVTextBox = null!;
+    private Label hoTenLabel = null!;
+    private TextBox _hoTenTextBox = null!;
+    private Label ngaySinhLabel = null!;
+    private DateTimePicker _ngaySinhPicker = null!;
+    private Label gioiTinhLabel = null!;
+    private ComboBox _gioiTinhComboBox = null!;
+    private Label diemTBLabel = null!;
+    private NumericUpDown _diemTBInput = null!;
+    private FlowLayoutPanel actionPanel = null!;
+    private Button addUpdateButton = null!;
+    private Button deleteButton = null!;
+    private Button clearButton = null!;
+    private DataGridView _sinhVienGrid = null!;
+    private DataGridViewTextBoxColumn maSVColumn = null!;
+    private DataGridViewTextBoxColumn hoTenColumn = null!;
+    private DataGridViewTextBoxColumn ngaySinhColumn = null!;
+    private DataGridViewTextBoxColumn gioiTinhColumn = null!;
+    private DataGridViewTextBoxColumn diemTBColumn = null!;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            components?.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        components = new System.ComponentModel.Container();
+        mainLayout = new TableLayoutPanel();
+        titleLabel = new Label();
+        searchPanel = new FlowLayoutPanel();
+        searchLabel = new Label();
+        _tuKhoaTextBox = new TextBox();
+        searchButton = new Button();
+        reloadButton = new Button();
+        inputPanel = new TableLayoutPanel();
+        maSVLabel = new Label();
+        _maSVTextBox = new TextBox();
+        hoTenLabel = new Label();
+        _hoTenTextBox = new TextBox();
+        ngaySinhLabel = new Label();
+        _ngaySinhPicker = new DateTimePicker();
+        gioiTinhLabel = new Label();
+        _gioiTinhComboBox = new ComboBox();
+        diemTBLabel = new Label();
+        _diemTBInput = new NumericUpDown();
+        actionPanel = new FlowLayoutPanel();
+        addUpdateButton = new Button();
+        deleteButton = new Button();
+        clearButton = new Button();
+        _sinhVienGrid = new DataGridView();
+        maSVColumn = new DataGridViewTextBoxColumn();
+        hoTenColumn = new DataGridViewTextBoxColumn();
+        ngaySinhColumn = new DataGridViewTextBoxColumn();
+        gioiTinhColumn = new DataGridViewTextBoxColumn();
+        diemTBColumn = new DataGridViewTextBoxColumn();
+        ((System.ComponentModel.ISupportInitialize)_diemTBInput).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)_sinhVienGrid).BeginInit();
+        mainLayout.SuspendLayout();
+        searchPanel.SuspendLayout();
+        inputPanel.SuspendLayout();
+        actionPanel.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)_sinhVienGrid).BeginInit();
+        SuspendLayout();
+        //
+        // mainLayout
+        //
+        mainLayout.ColumnCount = 1;
+        mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        mainLayout.Controls.Add(titleLabel, 0, 0);
+        mainLayout.Controls.Add(searchPanel, 0, 1);
+        mainLayout.Controls.Add(inputPanel, 0, 2);
+        mainLayout.Controls.Add(actionPanel, 0, 3);
+        mainLayout.Controls.Add(_sinhVienGrid, 0, 4);
+        mainLayout.Dock = DockStyle.Fill;
+        mainLayout.Padding = new Padding(16);
+        mainLayout.RowCount = 5;
+        mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+        mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+        mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+        mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+        mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        mainLayout.Name = "mainLayout";
+        //
+        // titleLabel
+        //
+        titleLabel.Dock = DockStyle.Fill;
+        titleLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+        titleLabel.ForeColor = Color.FromArgb(25, 82, 145);
+        titleLabel.Name = "titleLabel";
+        titleLabel.Text = "QUẢN LÝ SINH VIÊN";
+        titleLabel.TextAlign = ContentAlignment.MiddleCenter;
+        //
+        // searchPanel
+        //
+        searchPanel.Controls.Add(searchLabel);
+        searchPanel.Controls.Add(_tuKhoaTextBox);
+        searchPanel.Controls.Add(searchButton);
+        searchPanel.Controls.Add(reloadButton);
+        searchPanel.Dock = DockStyle.Fill;
+        searchPanel.FlowDirection = FlowDirection.LeftToRight;
+        searchPanel.Name = "searchPanel";
+        searchPanel.Padding = new Padding(0, 8, 0, 0);
+        searchPanel.WrapContents = false;
+        //
+        // searchLabel
+        //
+        searchLabel.AutoSize = true;
+        searchLabel.Margin = new Padding(0, 7, 8, 0);
+        searchLabel.Name = "searchLabel";
+        searchLabel.Text = "Tìm mã hoặc họ tên:";
+        //
+        // _tuKhoaTextBox
+        //
+        _tuKhoaTextBox.Margin = new Padding(0, 2, 8, 0);
+        _tuKhoaTextBox.Name = "_tuKhoaTextBox";
+        _tuKhoaTextBox.Size = new Size(280, 23);
+        //
+        // searchButton
+        //
+        searchButton.AutoSize = true;
+        searchButton.Margin = new Padding(0, 0, 8, 0);
+        searchButton.MinimumSize = new Size(90, 32);
+        searchButton.Name = "searchButton";
+        searchButton.Text = "Tìm";
+        searchButton.UseVisualStyleBackColor = true;
+        //
+        // reloadButton
+        //
+        reloadButton.AutoSize = true;
+        reloadButton.Margin = new Padding(0, 0, 8, 0);
+        reloadButton.MinimumSize = new Size(90, 32);
+        reloadButton.Name = "reloadButton";
+        reloadButton.Text = "Tải lại";
+        reloadButton.UseVisualStyleBackColor = true;
+        //
+        // inputPanel
+        //
+        inputPanel.ColumnCount = 4;
+        inputPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        inputPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        inputPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        inputPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        inputPanel.Controls.Add(maSVLabel, 0, 0);
+        inputPanel.Controls.Add(_maSVTextBox, 0, 1);
+        inputPanel.Controls.Add(hoTenLabel, 1, 0);
+        inputPanel.Controls.Add(_hoTenTextBox, 1, 1);
+        inputPanel.Controls.Add(ngaySinhLabel, 2, 0);
+        inputPanel.Controls.Add(_ngaySinhPicker, 2, 1);
+        inputPanel.Controls.Add(gioiTinhLabel, 3, 0);
+        inputPanel.Controls.Add(_gioiTinhComboBox, 3, 1);
+        inputPanel.Controls.Add(diemTBLabel, 0, 2);
+        inputPanel.Controls.Add(_diemTBInput, 0, 3);
+        inputPanel.Dock = DockStyle.Fill;
+        inputPanel.Name = "inputPanel";
+        inputPanel.Padding = new Padding(0, 4, 0, 4);
+        inputPanel.RowCount = 4;
+        inputPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
+        inputPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        inputPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
+        inputPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        //
+        // labels and inputs
+        //
+        maSVLabel.Dock = DockStyle.Fill;
+        maSVLabel.Name = "maSVLabel";
+        maSVLabel.Text = "Mã sinh viên";
+        maSVLabel.TextAlign = ContentAlignment.MiddleLeft;
+        _maSVTextBox.Dock = DockStyle.Fill;
+        _maSVTextBox.Name = "_maSVTextBox";
+        hoTenLabel.Dock = DockStyle.Fill;
+        hoTenLabel.Name = "hoTenLabel";
+        hoTenLabel.Text = "Họ tên";
+        hoTenLabel.TextAlign = ContentAlignment.MiddleLeft;
+        _hoTenTextBox.Dock = DockStyle.Fill;
+        _hoTenTextBox.Name = "_hoTenTextBox";
+        ngaySinhLabel.Dock = DockStyle.Fill;
+        ngaySinhLabel.Name = "ngaySinhLabel";
+        ngaySinhLabel.Text = "Ngày sinh";
+        ngaySinhLabel.TextAlign = ContentAlignment.MiddleLeft;
+        _ngaySinhPicker.Dock = DockStyle.Fill;
+        _ngaySinhPicker.Format = DateTimePickerFormat.Short;
+        _ngaySinhPicker.MaxDate = new DateTime(9998, 12, 31, 0, 0, 0, 0);
+        _ngaySinhPicker.Name = "_ngaySinhPicker";
+        gioiTinhLabel.Dock = DockStyle.Fill;
+        gioiTinhLabel.Name = "gioiTinhLabel";
+        gioiTinhLabel.Text = "Giới tính";
+        gioiTinhLabel.TextAlign = ContentAlignment.MiddleLeft;
+        _gioiTinhComboBox.Dock = DockStyle.Fill;
+        _gioiTinhComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+        _gioiTinhComboBox.Items.AddRange(new object[] { "Nam", "Nữ" });
+        _gioiTinhComboBox.Name = "_gioiTinhComboBox";
+        diemTBLabel.Dock = DockStyle.Fill;
+        diemTBLabel.Name = "diemTBLabel";
+        diemTBLabel.Text = "Điểm trung bình";
+        diemTBLabel.TextAlign = ContentAlignment.MiddleLeft;
+        _diemTBInput.DecimalPlaces = 2;
+        _diemTBInput.Dock = DockStyle.Fill;
+        _diemTBInput.Increment = 0.25M;
+        _diemTBInput.Maximum = 10M;
+        _diemTBInput.Name = "_diemTBInput";
+        //
+        // actionPanel
+        //
+        actionPanel.Controls.Add(addUpdateButton);
+        actionPanel.Controls.Add(deleteButton);
+        actionPanel.Controls.Add(clearButton);
+        actionPanel.Dock = DockStyle.Fill;
+        actionPanel.FlowDirection = FlowDirection.LeftToRight;
+        actionPanel.Name = "actionPanel";
+        actionPanel.Padding = new Padding(0, 6, 0, 0);
+        actionPanel.WrapContents = false;
+        addUpdateButton.AutoSize = true;
+        addUpdateButton.Margin = new Padding(0, 0, 8, 0);
+        addUpdateButton.MinimumSize = new Size(90, 32);
+        addUpdateButton.Name = "addUpdateButton";
+        addUpdateButton.Text = "Thêm / Cập nhật";
+        addUpdateButton.UseVisualStyleBackColor = true;
+        deleteButton.AutoSize = true;
+        deleteButton.Margin = new Padding(0, 0, 8, 0);
+        deleteButton.MinimumSize = new Size(90, 32);
+        deleteButton.Name = "deleteButton";
+        deleteButton.Text = "Xóa";
+        deleteButton.UseVisualStyleBackColor = true;
+        clearButton.AutoSize = true;
+        clearButton.Margin = new Padding(0, 0, 8, 0);
+        clearButton.MinimumSize = new Size(90, 32);
+        clearButton.Name = "clearButton";
+        clearButton.Text = "Làm mới";
+        clearButton.UseVisualStyleBackColor = true;
+        //
+        // _sinhVienGrid
+        //
+        _sinhVienGrid.AllowUserToAddRows = false;
+        _sinhVienGrid.AllowUserToDeleteRows = false;
+        _sinhVienGrid.AutoGenerateColumns = false;
+        _sinhVienGrid.Columns.AddRange(new DataGridViewColumn[] { maSVColumn, hoTenColumn, ngaySinhColumn, gioiTinhColumn, diemTBColumn });
+        _sinhVienGrid.Dock = DockStyle.Fill;
+        _sinhVienGrid.MultiSelect = false;
+        _sinhVienGrid.Name = "_sinhVienGrid";
+        _sinhVienGrid.ReadOnly = true;
+        _sinhVienGrid.RowHeadersVisible = false;
+        _sinhVienGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        maSVColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+        maSVColumn.DataPropertyName = "MaSV";
+        maSVColumn.HeaderText = "Mã sinh viên";
+        maSVColumn.Name = "maSVColumn";
+        maSVColumn.ReadOnly = true;
+        hoTenColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        hoTenColumn.DataPropertyName = "HoTen";
+        hoTenColumn.FillWeight = 180F;
+        hoTenColumn.HeaderText = "Họ tên";
+        hoTenColumn.Name = "hoTenColumn";
+        hoTenColumn.ReadOnly = true;
+        ngaySinhColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+        ngaySinhColumn.DataPropertyName = "NgaySinh";
+        ngaySinhColumn.DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy" };
+        ngaySinhColumn.HeaderText = "Ngày sinh";
+        ngaySinhColumn.Name = "ngaySinhColumn";
+        ngaySinhColumn.ReadOnly = true;
+        gioiTinhColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+        gioiTinhColumn.DataPropertyName = "GioiTinh";
+        gioiTinhColumn.HeaderText = "Giới tính";
+        gioiTinhColumn.Name = "gioiTinhColumn";
+        gioiTinhColumn.ReadOnly = true;
+        diemTBColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+        diemTBColumn.DataPropertyName = "DiemTB";
+        diemTBColumn.DefaultCellStyle = new DataGridViewCellStyle { Format = "0.00" };
+        diemTBColumn.HeaderText = "Điểm TB";
+        diemTBColumn.Name = "diemTBColumn";
+        diemTBColumn.ReadOnly = true;
+        //
+        // StudentForm
+        //
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(1068, 680);
+        Controls.Add(mainLayout);
+        Font = new Font("Segoe UI", 9F);
+        MinimumSize = new Size(900, 600);
+        Name = "StudentForm";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "Quản lý sinh viên";
+        ((System.ComponentModel.ISupportInitialize)_diemTBInput).EndInit();
+        ((System.ComponentModel.ISupportInitialize)_sinhVienGrid).EndInit();
+        mainLayout.ResumeLayout(false);
+        searchPanel.ResumeLayout(false);
+        searchPanel.PerformLayout();
+        inputPanel.ResumeLayout(false);
+        actionPanel.ResumeLayout(false);
+        actionPanel.PerformLayout();
+        ResumeLayout(false);
+    }
+}
